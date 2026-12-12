@@ -1,46 +1,46 @@
 import Link from 'next/link';
-import { site, nav, hasPhone, telHref } from '@/lib/site';
+import { site, hasPhone, telHref } from '@/lib/site';
+import { waterServices, moldServices, servicePath } from '@/lib/services';
+import { areas, areaPath } from '@/lib/areas';
 
 export default function Footer() {
-  const a = site.address;
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="footer-name">{site.name}</p>
-          <p>{site.tagline}.</p>
-          <p>Flat-rate ${site.moldTest.price} mold testing.</p>
-        </div>
-        <div>
-          <p className="footer-head">Services</p>
-          <ul>
-            {nav.slice(0, 3).map((n) => (
-              <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="footer-head">Company</p>
-          <ul>
-            {nav.slice(3).map((n) => (
-              <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="footer-head">Contact</p>
+          <p className="footer-name">
+            <img src="/logo-mark.png" alt="" width={30} height={34} /> {site.name}
+          </p>
+          <p>Water damage restoration, mold testing and mold remediation for {site.region} homes since {site.foundingYear}.</p>
           <address>
             {hasPhone && <><a href={telHref}>{site.phoneDisplay}</a><br /></>}
             {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
-            {a.city && <>{a.street && <>{a.street}<br /></>}{a.city}, {a.region} {a.postalCode}<br /></>}
             {site.hoursDisplay && <>{site.hoursDisplay}<br /></>}
-            <Link href="/contact">Book A Mold Test</Link>
+            Serving {site.counties.join(', ')}
           </address>
+          <Link href="/contact#estimate" className="btn btn-green btn-sm footer-cta">Get A Quote</Link>
+        </div>
+        <div>
+          <p className="footer-head">Water Damage</p>
+          <ul>{waterServices.map((s) => <li key={s.slug}><Link href={servicePath(s.slug)}>{s.name}</Link></li>)}</ul>
+        </div>
+        <div>
+          <p className="footer-head">Mold</p>
+          <ul>{moldServices.map((s) => <li key={s.slug}><Link href={servicePath(s.slug)}>{s.name}</Link></li>)}</ul>
+        </div>
+        <div>
+          <p className="footer-head">Service Areas</p>
+          <ul className="two-col-list">{areas.map((a) => <li key={a.slug}><Link href={areaPath(a.slug)}>{a.city}</Link></li>)}</ul>
         </div>
       </div>
       <div className="wrap footer-base">
-        <span>© {new Date().getFullYear()} {site.name}. Serving homeowners since {site.foundingYear}.</span>
-        <span>Last updated {site.updated}</span>
+        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+        <span className="footer-links">
+          <Link href="/about">About</Link>
+          <Link href="/guides">Guides</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+        </span>
       </div>
     </footer>
   );

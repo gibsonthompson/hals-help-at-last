@@ -1,13 +1,12 @@
-import type { Faq } from '@/lib/content';
+import type { Faq } from '@/lib/faqs';
 
-// Answers are rendered in the HTML (open by default for crawlers via <details open>),
-// so the full text is always in the page source, never hidden behind JavaScript.
-export default function FaqList({ faqs, heading = 'Frequently Asked Questions' }: { faqs: Faq[]; heading?: string }) {
+// Answers are rendered in the HTML and open by default, so the full text is in the page source.
+export default function FaqList({ faqs, heading = 'Frequently Asked Questions', alt = false }: { faqs: Faq[]; heading?: string; alt?: boolean }) {
   const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
-    <section className="section" aria-labelledby={id}>
+    <section className={`section ${alt ? 'alt' : ''}`} aria-labelledby={id}>
       <div className="wrap narrow">
-        <h2 id={id}>{heading}</h2>
+        <h2 id={id} className="center">{heading}</h2>
         <div className="faq">
           {faqs.map((f) => (
             <details key={f.q} open>

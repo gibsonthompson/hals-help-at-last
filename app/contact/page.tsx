@@ -1,61 +1,44 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, hasPhone, telHref, smsHref, callLabel } from '@/lib/site';
+import type { Metadata } from 'next';
+import { site, hasPhone, telHref, smsHref } from '@/lib/site';
+import { areas, areaPath } from '@/lib/areas';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
+import LeadForm from '@/components/LeadForm';
 
 const path = '/contact';
-const title = `Contact ${site.name} | Book A $${site.moldTest.price} Mold Test`;
-const description = `Call or text ${site.name} to book a $${site.moldTest.price} mold test, mold remediation or water damage cleanup.`;
+const title = `Contact ${site.name} | Water Damage And Mold Quotes In ${site.region}`;
+const description = `Request a quote for water damage restoration, mold testing or mold remediation anywhere in ${site.region}.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: path },
-  openGraph: { title, description, url: path },
-};
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
 
 export default function Page() {
-  const a = site.address;
-  const page = { ...webPageSchema(path, title, description), '@type': 'ContactPage' };
   return (
     <>
-      <JsonLd data={graph(page, breadcrumbSchema([{ name: 'Contact', path }]))} />
-      <section className="page-hero">
-        <div className="wrap narrow">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden>/</span> <span>Contact</span></nav>
-          <h1>Contact {site.name}</h1>
-          <p className="answer">
-            The fastest way to book a ${site.moldTest.price} mold test is to call or text. Tell us what you are seeing or smelling and we will set up a time.
-          </p>
-        </div>
-      </section>
+      <JsonLd data={graph(webPageSchema(path, title, description, 'ContactPage'), breadcrumbSchema([{ name: 'Contact', path }]))} />
+      <section className="contact-hero">
+        <div className="wrap contact-grid">
+          <div>
+            <nav className="crumbs dark" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden>/</span> <span>Contact</span></nav>
+            <h1>Get A Quote From {site.name}</h1>
+            <p className="answer dark">Tell us what is happening and where. We serve all of {site.region} and will get back to you with next steps and a price.</p>
 
-      <section className="section">
-        <div className="wrap grid-2">
-          <div className="block tint-0">
-            <h2>Call Or Text</h2>
-            {hasPhone ? (
-              <p className="big-phone"><a href={telHref}>{site.phoneDisplay}</a></p>
-            ) : (
-              <p>Phone number coming soon.</p>
-            )}
-            <div className="hero-actions">
-              <a href={telHref} className="btn btn-primary">{callLabel}</a>
-              {hasPhone && <a href={smsHref} className="btn btn-ghost">Text Us</a>}
+            <div className="contact-cards">
+              {hasPhone && (
+                <>
+                  <a href={telHref} className="contact-card tint-0"><b>Call</b><span>{site.phoneDisplay}</span></a>
+                  <a href={smsHref} className="contact-card tint-1"><b>Text</b><span>{site.phoneDisplay}</span></a>
+                </>
+              )}
+              {site.email && <a href={`mailto:${site.email}`} className="contact-card tint-2"><b>Email</b><span>{site.email}</span></a>}
+              {site.hoursDisplay && <div className="contact-card tint-3"><b>Hours</b><span>{site.hoursDisplay}</span></div>}
             </div>
-            {site.email && <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+
+            <p className="side-head">Areas We Serve</p>
+            <div className="mini-pills">{areas.map((a) => <Link key={a.slug} href={areaPath(a.slug)}>{a.city}</Link>)}</div>
           </div>
-          <div className="block tint-1">
-            <h2>Hours And Service Area</h2>
-            {site.hoursDisplay && <p><b>Hours:</b> {site.hoursDisplay}</p>}
-            {a.city && <p><b>Based In:</b> {a.city}, {a.region}</p>}
-            {site.serviceAreas.length > 0 && (
-              <div className="pill-row">
-                {site.serviceAreas.map((s) => <span key={s} className="sign-pill">{s}</span>)}
-              </div>
-            )}
-            <p>Services: <Link href="/mold-testing">${site.moldTest.price} mold testing</Link>, <Link href="/mold-remediation">mold remediation</Link> and <Link href="/water-damage-restoration">water damage restoration</Link>.</p>
+          <div id="estimate">
+            <LeadForm />
           </div>
         </div>
       </section>

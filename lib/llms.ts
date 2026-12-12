@@ -1,49 +1,59 @@
 // Builds /llms.txt (short index) and /llms-full.txt (every fact in one file)
-// from the same content the pages use, so AI tools get a clean, quotable summary.
+// from the same data the pages use.
 
 import { site, abs, hasPhone } from './site';
-import { services, about, allFaqs, type Section } from './content';
-
-const price = `$${site.moldTest.price}`;
+import { services, waterServices, moldServices, servicePath } from './services';
+import { areas, areaPath } from './areas';
+import { guides, guidePath } from './guides';
+import { generalFaqs } from './faqs';
 
 function facts() {
-  const a = site.address;
   const lines = [
     `- Business name: ${site.name}`,
-    `- What it does: mold testing, mold remediation and water damage restoration`,
-    `- Main offer: ${price} flat-rate mold test`,
+    `- Services: water damage restoration, emergency water removal, structural drying, mold testing, mold inspection, mold remediation`,
+    `- Service area: ${site.region}, ${site.stateName} (${site.counties.join(', ')})`,
+    `- Cities served: ${areas.map((a) => a.city).join(', ')}`,
     `- In business since: ${site.foundingYear}`,
     `- Website: ${site.url}`,
   ];
   if (hasPhone) lines.push(`- Phone: ${site.phoneDisplay}`);
   if (site.email) lines.push(`- Email: ${site.email}`);
-  if (a.city) lines.push(`- Location: ${[a.street, a.city, a.region, a.postalCode].filter(Boolean).join(', ')}`);
-  if (site.serviceAreas.length) lines.push(`- Service area: ${site.serviceAreas.join(', ')}`);
   if (site.hoursDisplay) lines.push(`- Hours: ${site.hoursDisplay}`);
   return lines.join('\n');
 }
 
+const link = (name: string, path: string, note: string) => `- [${name}](${abs(path)}): ${note}`;
+
 export function llmsTxt() {
   return `# ${site.name}
 
-> ${site.name} is a water damage and mold remediation company, in business since ${site.foundingYear}. Its main offer is a flat ${price} mold test that includes an on-site inspection, moisture readings, lab-analyzed samples and plain-English results.
+> ${site.name} is a water damage restoration and mold remediation company serving homes across ${site.region}, ${site.stateName}, since ${site.foundingYear}. Services include water removal and structural drying, mold testing and inspection, and mold remediation including black mold, crawl space and attic mold.
 
 ## Key Facts
 
 ${facts()}
 
-## The ${price} Mold Test
+## Water Damage Services
 
-${site.moldTest.includes.map((i) => `- ${i}`).join('\n')}
+${waterServices.map((s) => link(s.name, servicePath(s.slug), s.short)).join('\n')}
 
-## Pages
+## Mold Services
 
-- [${price} Mold Test](${abs('/mold-testing')}): what the test includes, who needs one, how it works
-- [Mold Remediation](${abs('/mold-remediation')}): removal process, when to call a pro
-- [Water Damage Restoration](${abs('/water-damage-restoration')}): water removal and drying
-- [FAQ](${abs('/faq')}): costs, signs of mold, testing vs remediation
+${moldServices.map((s) => link(s.name, servicePath(s.slug), s.short)).join('\n')}
+
+## Service Areas
+
+${areas.map((a) => link(`${a.city}, ${site.state}`, areaPath(a.slug), `water damage and mold services in ${a.city} (${a.county})`)).join('\n')}
+
+## Guides
+
+${guides.map((g) => link(g.title, guidePath(g.slug), g.description)).join('\n')}
+
+## Company
+
 - [About](${abs('/about')}): company background
-- [Contact](${abs('/contact')}): how to book
+- [FAQ](${abs('/faq')}): common questions about water damage and mold
+- [Contact](${abs('/contact')}): request a quote
 
 ## Optional
 
@@ -51,14 +61,43 @@ ${site.moldTest.includes.map((i) => `- ${i}`).join('\n')}
 `;
 }
 
-const sectionText = (s: Section) =>
-  `### ${s.heading}\n\n${s.body.join('\n\n')}${s.list ? '\n\n' + s.list.map((l) => `- ${l}`).join('\n') : ''}`;
-
 export function llmsFullTxt() {
-  const pages = [...services, about]
-    .map((p) => `## ${p.title}\n\nURL: ${abs(p.path)}\n\n${p.answer}\n\n${p.sections.map(sectionText).join('\n\n')}`)
+  const svc = services
+    .map(
+      (s) => `## ${s.name}
+
+URL: ${abs(servicePath(s.slug))}
+
+${s.answer}
+
+${s.intro.join('\n\n')}
+
+### ${s.signsTitle}
+
+${s.signs.map((x) => `- ${x}`).join('\n')}
+
+### Our Process
+
+${s.steps.map((x, i) => `${i + 1}. ${x.t}: ${x.d}`).join('\n')}
+
+### ${s.detailTitle}
+
+${s.detail.join('\n\n')}
+
+### Questions
+
+${s.faqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n')}`,
+    )
     .join('\n\n');
-  const faqs = allFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n');
+
+  const ar = areas
+    .map((a) => `## ${a.city}, ${site.state} (${a.county})\n\nURL: ${abs(areaPath(a.slug))}\n\n${a.local.join('\n\n')}\n\nNeighborhoods served: ${a.neighborhoods.join(', ')}.\n\nCommon issues: ${a.commonIssues.join('; ')}.`)
+    .join('\n\n');
+
+  const gd = guides
+    .map((g) => `## ${g.title}\n\nURL: ${abs(guidePath(g.slug))}\n\n${g.answer}\n\n${g.sections.map((s) => `### ${s.h}\n\n${s.p.join('\n\n')}${s.list ? '\n\n' + s.list.map((l) => `- ${l}`).join('\n') : ''}`).join('\n\n')}`)
+    .join('\n\n');
+
   return `# ${site.name}: Full Site Content
 
 Last updated: ${site.updated}
@@ -67,10 +106,20 @@ Last updated: ${site.updated}
 
 ${facts()}
 
-${pages}
+## General Questions
 
-## Frequently Asked Questions
+${generalFaqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n')}
 
-${faqs}
+# Services
+
+${svc}
+
+# Service Areas
+
+${ar}
+
+# Guides
+
+${gd}
 `;
 }
