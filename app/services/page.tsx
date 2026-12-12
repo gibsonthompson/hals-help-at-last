@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { waterServices, moldServices, services, servicePath } from '@/lib/services';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import { abs } from '@/lib/site';
@@ -12,7 +12,7 @@ const path = '/services';
 const title = `Water Damage And Mold Services In ${site.region} | ${site.name}`;
 const description = `All water damage restoration and mold services from ${site.name}: water removal, structural drying, burst pipe and basement cleanup, mold testing, inspection and remediation.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 export default function Page() {
   const list = {

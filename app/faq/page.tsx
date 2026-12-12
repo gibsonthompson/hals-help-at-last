@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { generalFaqs, allServiceFaqs } from '@/lib/faqs';
 import { waterServices, moldServices } from '@/lib/services';
 import { graph, webPageSchema, faqSchema, breadcrumbSchema } from '@/lib/schema';
@@ -12,7 +12,7 @@ const path = '/faq';
 const title = `Water Damage And Mold FAQ | ${site.name}`;
 const description = `Answers about water damage restoration, drying, insurance, mold testing, mold remediation and black mold from ${site.name} in ${site.region}.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 export default function Page() {
   const water = waterServices.flatMap((s) => s.faqs);

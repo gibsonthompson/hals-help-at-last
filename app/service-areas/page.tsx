@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { site, abs } from '@/lib/site';
+import { site, abs, shareImage } from '@/lib/site';
 import { areas, areaPath, areaImageName } from '@/lib/areas';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
@@ -13,7 +13,7 @@ const path = '/service-areas';
 const title = `Service Areas: Water Damage And Mold In ${site.region} | ${site.name}`;
 const description = `${site.name} serves homes across ${site.region}: ${areas.map((a) => a.city).join(', ')}, in ${site.counties.join(', ')}.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 export default function Page() {
   const list = { '@type': 'ItemList', itemListElement: areas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.city}, ${site.state}`, url: abs(areaPath(a.slug)) })) };

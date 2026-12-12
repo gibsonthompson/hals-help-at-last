@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { site, yearsInBusiness } from '@/lib/site';
+import { site, yearsInBusiness, shareImage } from '@/lib/site';
 import { services } from '@/lib/services';
 import { areas } from '@/lib/areas';
 import { graph, webPageSchema, breadcrumbSchema, BUSINESS_ID } from '@/lib/schema';
@@ -13,7 +13,7 @@ const path = '/about';
 const title = `About ${site.name} | ${site.region} Water Damage And Mold Since ${site.foundingYear}`;
 const description = `${site.name} has helped ${site.region} homeowners with water damage restoration, mold testing and mold remediation since ${site.foundingYear}.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 const values = [
   { t: 'Find The Cause', d: 'Mold and water damage always have a source. We do not consider a job done until it is found and fixed.' },

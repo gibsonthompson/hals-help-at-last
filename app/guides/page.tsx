@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { guides, guidePath, guideImageName } from '@/lib/guides';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
@@ -13,7 +13,7 @@ const path = '/guides';
 const title = `Water Damage And Mold Guides For Homeowners | ${site.name}`;
 const description = 'Straight answers on signs of mold, what to do after water damage, mold testing costs, crawl space mold, black mold and insurance in Georgia.';
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 export default function Page() {
   return (

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { guides, getGuide, guidePath, guideImageName } from '@/lib/guides';
 import { getService } from '@/lib/services';
 import { graph, webPageSchema, articleSchema, breadcrumbSchema } from '@/lib/schema';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!g) return {};
   const path = guidePath(g.slug);
   const title = `${g.title} | ${site.name}`;
-  return { title, description: g.description, alternates: { canonical: path }, openGraph: { title, description: g.description, url: path, type: 'article', images: [img(guideImageName(g), g.image)] } };
+  return { title, description: g.description, alternates: { canonical: path }, openGraph: { title, description: g.description, url: path, type: 'article', images: [shareImage] } };
 }
 
 export default async function Page({ params }: Props) {

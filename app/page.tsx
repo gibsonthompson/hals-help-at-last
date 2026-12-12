@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { site, telHref, hasPhone, yearsInBusiness } from '@/lib/site';
+import { site, telHref, hasPhone, yearsInBusiness, shareImage } from '@/lib/site';
 import { waterServices, moldServices } from '@/lib/services';
 import { areas, areaPath } from '@/lib/areas';
 import { guides, guidePath, guideImageName } from '@/lib/guides';
@@ -17,7 +17,7 @@ import { img } from '@/lib/images';
 const title = `Water Damage Restoration And Mold Remediation In ${site.region} | ${site.name}`;
 const description = `${site.name} restores water-damaged homes and tests for and removes mold across ${site.region}: Atlanta, Marietta, Roswell, Alpharetta, Decatur and more. Serving homeowners since ${site.foundingYear}.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: '/' }, openGraph: { title, description, url: '/' } };
+export const metadata: Metadata = { title, description, alternates: { canonical: '/' }, openGraph: { title, description, url: '/', images: [shareImage] } };
 
 const trust = [
   { k: `Since ${site.foundingYear}`, v: `${yearsInBusiness}+ years helping homeowners` },

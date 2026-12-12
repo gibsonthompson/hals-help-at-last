@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { site, hasPhone, telHref, smsHref } from '@/lib/site';
+import { site, hasPhone, telHref, smsHref, shareImage } from '@/lib/site';
 import { areas, areaPath } from '@/lib/areas';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
@@ -10,7 +10,7 @@ const path = '/contact';
 const title = `Schedule A Free Estimate Or Mold Test | ${site.name}`;
 const description = `Schedule a free estimate for water damage restoration or mold removal, or book a mold test, anywhere in ${site.region}. Open 24/7.`;
 
-export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: [shareImage] } };
 
 export default function Page() {
   return (

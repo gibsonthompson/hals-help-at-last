@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { areas, getArea, areaPath, areaImageName } from '@/lib/areas';
 import { waterServices, moldServices } from '@/lib/services';
 import type { Faq } from '@/lib/faqs';
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
   const m = meta(a.city);
   const path = areaPath(a.slug);
-  return { ...m, alternates: { canonical: path }, openGraph: { ...m, url: path, images: [img(areaImageName(a), a.image)] } };
+  return { ...m, alternates: { canonical: path }, openGraph: { ...m, url: path, images: [shareImage] } };
 }
 
 export default async function Page({ params }: Props) {

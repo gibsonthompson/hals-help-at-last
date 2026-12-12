@@ -47,3 +47,6 @@ export const callLabel = hasPhone ? `Call ${site.phoneDisplay}` : 'Free Estimate
 export const yearsInBusiness = new Date().getFullYear() - site.foundingYear;
 
 export const abs = (path: string) => `${site.url}${path === '/' ? '' : path}`;
+
+// Share preview (iMessage, Facebook, texts, Slack): the Hal's logo on every page.
+export const shareImage = { url: '/opengraph-image.png', width: 1200, height: 630, alt: "Hal's Help At Last logo" };

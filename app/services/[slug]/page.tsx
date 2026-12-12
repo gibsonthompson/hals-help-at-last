@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { site } from '@/lib/site';
+import { site, shareImage } from '@/lib/site';
 import { services, getService, servicePath } from '@/lib/services';
 import { areas, areaPath } from '@/lib/areas';
 import { graph, webPageSchema, serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.metaTitle,
     description: s.metaDescription,
     alternates: { canonical: path },
-    openGraph: { title: s.metaTitle, description: s.metaDescription, url: path, images: [img(s.image)] },
+    openGraph: { title: s.metaTitle, description: s.metaDescription, url: path, images: [shareImage] },
   };
 }
 
