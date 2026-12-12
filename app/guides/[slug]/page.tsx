@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { site } from '@/lib/site';
-import { guides, getGuide, guidePath } from '@/lib/guides';
+import { guides, getGuide, guidePath, guideImageName } from '@/lib/guides';
 import { getService } from '@/lib/services';
 import { graph, webPageSchema, articleSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
@@ -10,6 +10,7 @@ import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import ServiceCard from '@/components/ServiceCard';
 import LeadForm from '@/components/LeadForm';
+import { img } from '@/lib/images';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!g) return {};
   const path = guidePath(g.slug);
   const title = `${g.title} | ${site.name}`;
-  return { title, description: g.description, alternates: { canonical: path }, openGraph: { title, description: g.description, url: path, type: 'article', images: [`/images/${g.image}.webp`] } };
+  return { title, description: g.description, alternates: { canonical: path }, openGraph: { title, description: g.description, url: path, type: 'article', images: [img(guideImageName(g), g.image)] } };
 }
 
 export default async function Page({ params }: Props) {
@@ -32,11 +33,13 @@ export default async function Page({ params }: Props) {
   const path = guidePath(g.slug);
   const related = g.related.map(getService).filter((x): x is NonNullable<typeof x> => Boolean(x));
   const others = guides.filter((x) => x.slug !== g.slug).slice(0, 4);
+  const isTest = g.related[0] === 'mold-testing';
+  const cta = isTest ? 'Schedule A Mold Test' : 'Get A Free Estimate';
 
   return (
     <>
-      <JsonLd data={graph(webPageSchema(path, g.title, g.description, 'WebPage', g.image), articleSchema(path, g.title, g.description, g.image), breadcrumbSchema([{ name: 'Guides', path: '/guides' }, { name: g.title, path }]))} />
-      <PageHero title={g.title} answer={g.answer} image={g.image} imageAlt={g.imageAlt} eyebrow="Homeowner Guide" crumbs={[{ name: 'Guides', path: '/guides' }, { name: g.title, path }]} />
+      <JsonLd data={graph(webPageSchema(path, g.title, g.description, 'WebPage', img(guideImageName(g), g.image)), articleSchema(path, g.title, g.description, img(guideImageName(g), g.image)), breadcrumbSchema([{ name: 'Guides', path: '/guides' }, { name: g.title, path }]))} />
+      <PageHero title={g.title} answer={g.answer} image={guideImageName(g)} fallback={g.image} imageAlt={g.imageAlt} eyebrow="Homeowner Guide" crumbs={[{ name: 'Guides', path: '/guides' }, { name: g.title, path }]} ctaLabel={cta} ctaHref="#estimate" />
 
       <section className="section">
         <div className="wrap content-grid">
@@ -56,7 +59,7 @@ export default async function Page({ params }: Props) {
           </article>
           <aside className="content-side">
             <div id="estimate" className="sticky-side">
-              <LeadForm />
+              <LeadForm defaultService={isTest ? 'Mold Testing' : ''} />
               <div className="side-areas">
                 <p className="side-head">More Guides</p>
                 <ul className="side-links">{others.map((o) => <li key={o.slug}><Link href={guidePath(o.slug)}>{o.title}</Link></li>)}</ul>
@@ -68,11 +71,11 @@ export default async function Page({ params }: Props) {
 
       <section className="section alt">
         <div className="wrap">
-          <h2 className="center">Related Services</h2>
+          <h2 className="center">{site.region} Services Related To This Guide</h2>
           <div className="grid-3">{related.map((r) => <ServiceCard key={r.slug} s={r} />)}</div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand ctaLabel={cta} ctaHref={isTest ? '/contact?service=mold-test#estimate' : '/contact#estimate'} />
     </>
   );
 }

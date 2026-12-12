@@ -2,11 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site, abs } from '@/lib/site';
-import { areas, areaPath } from '@/lib/areas';
+import { areas, areaPath, areaImageName } from '@/lib/areas';
 import { graph, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
+import { img } from '@/lib/images';
 
 const path = '/service-areas';
 const title = `Service Areas: Water Damage And Mold In ${site.region} | ${site.name}`;
@@ -22,7 +23,8 @@ export default function Page() {
       <PageHero
         title={`Water Damage And Mold Services Across ${site.region}`}
         answer={`${site.name} provides water damage restoration, mold testing and mold remediation throughout ${site.region}, covering ${site.counties.join(', ')}. That includes ${areas.map((a) => a.city).join(', ')} and the communities around them.`}
-        image="atlanta-skyline"
+        image="service-areas-hero"
+        fallback="atlanta-skyline"
         imageAlt="Atlanta skyline"
         crumbs={[{ name: 'Service Areas', path }]}
       />
@@ -34,7 +36,7 @@ export default function Page() {
           <div className="grid-3">
             {areas.map((a) => (
               <Link key={a.slug} href={areaPath(a.slug)} className="svc-card">
-                <div className="svc-img"><Image src={`/images/${a.image}.webp`} alt={`Home in ${a.city}, Georgia`} fill sizes="(max-width: 760px) 100vw, 33vw" /><span className="pill pill-blue">{a.county}</span></div>
+                <div className="svc-img"><Image src={img(areaImageName(a), a.image)} alt={`Home in ${a.city}, Georgia`} fill sizes="(max-width: 760px) 100vw, 33vw" /><span className="pill pill-blue">{a.county}</span></div>
                 <div className="svc-body">
                   <h3>{a.city}, {site.state}</h3>
                   <p>{a.commonIssues.slice(0, 2).join('. ')}.</p>

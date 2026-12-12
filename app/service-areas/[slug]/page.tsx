@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { site } from '@/lib/site';
-import { areas, getArea, areaPath } from '@/lib/areas';
+import { areas, getArea, areaPath, areaImageName } from '@/lib/areas';
 import { waterServices, moldServices } from '@/lib/services';
 import type { Faq } from '@/lib/faqs';
 import { graph, webPageSchema, serviceSchema, faqSchema, breadcrumbSchema } from '@/lib/schema';
@@ -12,6 +12,7 @@ import FaqList from '@/components/FaqList';
 import CtaBand from '@/components/CtaBand';
 import ServiceCard from '@/components/ServiceCard';
 import LeadForm from '@/components/LeadForm';
+import { img } from '@/lib/images';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
   const m = meta(a.city);
   const path = areaPath(a.slug);
-  return { ...m, alternates: { canonical: path }, openGraph: { ...m, url: path, images: [`/images/${a.image}.webp`] } };
+  return { ...m, alternates: { canonical: path }, openGraph: { ...m, url: path, images: [img(areaImageName(a), a.image)] } };
 }
 
 export default async function Page({ params }: Props) {
@@ -51,7 +52,7 @@ export default async function Page({ params }: Props) {
     <>
       <JsonLd
         data={graph(
-          webPageSchema(path, m.title, m.description, 'WebPage', a.image),
+          webPageSchema(path, m.title, m.description, 'WebPage', img(areaImageName(a), a.image)),
           serviceSchema(path, 'Water Damage Restoration And Mold Remediation', answer, a.city),
           faqSchema(faqs, path),
           breadcrumbSchema([{ name: 'Service Areas', path: '/service-areas' }, { name: a.city, path }]),
@@ -60,10 +61,12 @@ export default async function Page({ params }: Props) {
       <PageHero
         title={`Water Damage And Mold Services In ${a.city}, ${site.state}`}
         answer={answer}
-        image={a.image}
+        image={areaImageName(a)}
+        fallback={a.image}
         imageAlt={`Home in ${a.city}, Georgia`}
         eyebrow={a.county}
         crumbs={[{ name: 'Service Areas', path: '/service-areas' }, { name: a.city, path }]}
+        ctaHref="#estimate"
       />
 
       <section className="section">
@@ -107,13 +110,13 @@ export default async function Page({ params }: Props) {
 
       <section className="section">
         <div className="wrap">
-          <h2 className="center">Nearby Areas We Serve</h2>
+          <h2 className="center">Water Damage And Mold Services Near {a.city}</h2>
           <div className="area-pills dark">
             {nearby.map((n) => <Link key={n.slug} href={areaPath(n.slug)} className="area-pill">{n.city}</Link>)}
           </div>
         </div>
       </section>
-      <CtaBand title={`Water Or Mold Problem In ${a.city}? Get Straight Answers.`} />
+      <CtaBand title={`Need Water Damage Or Mold Help In ${a.city}, GA?`} />
     </>
   );
 }

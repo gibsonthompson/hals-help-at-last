@@ -1,7 +1,7 @@
 import type { Faq } from '@/lib/faqs';
 
 // Answers are rendered in the HTML and open by default, so the full text is in the page source.
-export default function FaqList({ faqs, heading = 'Frequently Asked Questions', alt = false }: { faqs: Faq[]; heading?: string; alt?: boolean }) {
+export default function FaqList({ faqs, heading = 'Water Damage And Mold Questions', alt = false }: { faqs: Faq[]; heading?: string; alt?: boolean }) {
   const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
     <section className={`section ${alt ? 'alt' : ''}`} aria-labelledby={id}>

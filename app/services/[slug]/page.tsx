@@ -12,6 +12,7 @@ import FaqList from '@/components/FaqList';
 import CtaBand from '@/components/CtaBand';
 import ServiceCard from '@/components/ServiceCard';
 import LeadForm from '@/components/LeadForm';
+import { img } from '@/lib/images';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.metaTitle,
     description: s.metaDescription,
     alternates: { canonical: path },
-    openGraph: { title: s.metaTitle, description: s.metaDescription, url: path, images: [`/images/${s.image}.webp`] },
+    openGraph: { title: s.metaTitle, description: s.metaDescription, url: path, images: [img(s.image)] },
   };
 }
 
@@ -37,13 +38,15 @@ export default async function Page({ params }: Props) {
   if (!s) notFound();
   const path = servicePath(s.slug);
   const related = s.related.map(getService).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const formService = s.category === 'water' ? 'Water Damage' : s.slug === 'mold-testing' || s.slug === 'mold-inspection' ? 'Mold Testing' : 'Mold Removal';
+  const isTest = s.slug === 'mold-testing' || s.slug === 'mold-inspection';
+  const formService = s.category === 'water' ? 'Water Damage' : isTest ? 'Mold Testing' : 'Mold Removal';
+  const cta = isTest ? (s.slug === 'mold-inspection' ? 'Schedule A Mold Inspection' : 'Schedule A Mold Test') : 'Get A Free Estimate';
 
   return (
     <>
       <JsonLd
         data={graph(
-          webPageSchema(path, s.metaTitle, s.metaDescription, 'WebPage', s.image),
+          webPageSchema(path, s.metaTitle, s.metaDescription, 'WebPage', img(s.image)),
           serviceSchema(path, s.name, s.answer),
           faqSchema(s.faqs, path),
           breadcrumbSchema([{ name: 'Services', path: '/services' }, { name: s.name, path }]),
@@ -56,6 +59,8 @@ export default async function Page({ params }: Props) {
         imageAlt={s.imageAlt}
         eyebrow={s.category === 'water' ? 'Water Damage' : 'Mold'}
         crumbs={[{ name: 'Services', path: '/services' }, { name: s.name, path }]}
+        ctaLabel={cta}
+        ctaHref="#estimate"
       />
 
       <section className="section">
@@ -81,7 +86,7 @@ export default async function Page({ params }: Props) {
 
             <div className="detail-split">
               <div className="detail-img">
-                <Image src={`/images/${s.image}.webp`} alt={s.imageAlt} fill sizes="(max-width: 860px) 100vw, 30vw" />
+                <Image src={img(s.image)} alt={s.imageAlt} fill sizes="(max-width: 860px) 100vw, 30vw" />
               </div>
               <div>
                 <h2>{s.detailTitle}</h2>
@@ -92,7 +97,7 @@ export default async function Page({ params }: Props) {
 
           <aside className="content-side">
             <div id="estimate" className="sticky-side">
-              <LeadForm defaultService={formService} title={`Free ${s.name} Estimate`} />
+              <LeadForm defaultService={formService} title={`Free ${s.name} Estimate`} testTitle={isTest ? cta : undefined} />
               <div className="side-areas">
                 <p className="side-head">{s.name} Near You</p>
                 <div className="mini-pills">
@@ -108,11 +113,11 @@ export default async function Page({ params }: Props) {
 
       <section className="section">
         <div className="wrap">
-          <h2 className="center">Related Services</h2>
+          <h2 className="center">Related Water Damage And Mold Services In {site.region}</h2>
           <div className="grid-3">{related.map((r) => <ServiceCard key={r.slug} s={r} />)}</div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand ctaLabel={cta} ctaHref={isTest ? '/contact?service=mold-test#estimate' : '/contact#estimate'} />
     </>
   );
 }

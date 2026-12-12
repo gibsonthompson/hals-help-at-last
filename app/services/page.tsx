@@ -25,7 +25,8 @@ export default function Page() {
       <PageHero
         title="Water Damage And Mold Services"
         answer={`${site.name} offers ${services.length} water damage and mold services for homes across ${site.region}. Water damage work covers emergency water removal, structural drying, burst pipes, basements and ceilings. Mold work covers testing, inspection, remediation, black mold, crawl spaces and attics.`}
-        image="water-damage-restoration-tear-out"
+        image="services-hero"
+        fallback="water-damage-restoration-tear-out"
         imageAlt="Wall opened up during water damage restoration"
         crumbs={[{ name: 'Services', path }]}
       />

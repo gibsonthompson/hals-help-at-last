@@ -14,7 +14,7 @@ function facts() {
     `- Service area: ${site.region}, ${site.stateName} (${site.counties.join(', ')})`,
     `- Cities served: ${areas.map((a) => a.city).join(', ')}`,
     `- In business since: ${site.foundingYear}`,
-    `- Free estimates: yes`,
+    `- Free estimates: yes, for water damage restoration and mold removal (mold testing is a paid service)`,
     `- Website: ${site.url}`,
   ];
   if (hasPhone) lines.push(`- Phone: ${site.phoneDisplay}`);
@@ -28,7 +28,7 @@ const link = (name: string, path: string, note: string) => `- [${name}](${abs(pa
 export function llmsTxt() {
   return `# ${site.name}
 
-> ${site.name} is a water damage restoration and mold remediation company serving homes across ${site.region}, ${site.stateName}, since ${site.foundingYear}. Open 24/7 for emergencies, with free estimates. Services include water removal and structural drying, mold testing and inspection, and mold remediation including black mold, crawl space and attic mold.
+> ${site.name} is a water damage restoration and mold remediation company serving homes across ${site.region}, ${site.stateName}, since ${site.foundingYear}. Open 24/7 for emergencies, with free estimates on water damage and mold removal. Services include water removal and structural drying, mold testing and inspection, and mold remediation including black mold, crawl space and attic mold.
 
 ## Key Facts
 

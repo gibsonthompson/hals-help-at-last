@@ -28,7 +28,15 @@ function nextDays(): Day[] {
   return out; // 8 options: fills a 4 x 2 grid
 }
 
-export default function LeadForm({ defaultService = '', title = 'Schedule A Free Estimate' }: { defaultService?: string; title?: string }) {
+export default function LeadForm({
+  defaultService = '',
+  title = 'Schedule A Free Estimate',
+  testTitle = 'Schedule A Mold Test',
+}: {
+  defaultService?: string;
+  title?: string;
+  testTitle?: string;
+}) {
   const [service, setService] = useState(defaultService);
   const [day, setDay] = useState<Day | null>(null);
   const [win, setWin] = useState('');
@@ -46,6 +54,10 @@ export default function LeadForm({ defaultService = '', title = 'Schedule A Free
       if (q === 'mold-test') setService(`Mold Testing (${site.popupOffer.headline})`);
     } catch {}
   }, []);
+
+  // Mold testing is a paid service, so it never says "free estimate". Everything else does.
+  const isTest = service.startsWith('Mold Testing');
+  const job = isTest ? 'mold test' : 'estimate';
 
   const onFirstTouch = () => {
     if (startedTracked.current) return;
@@ -94,7 +106,7 @@ export default function LeadForm({ defaultService = '', title = 'Schedule A Free
   }
 
   if (state === 'done') {
-    const when = day?.emergency ? 'We will call you right away.' : day ? `We will call to confirm your estimate for ${day.label === 'Today' || day.label === 'Tomorrow' ? day.label.toLowerCase() : `${day.label}, ${day.sub}`}${win && win !== 'Any Time' ? `, ${win.split(' (')[0].toLowerCase()}` : ''}.` : 'We will call you shortly to set up your free estimate.';
+    const when = day?.emergency ? 'We will call you right away.' : day ? `We will call to confirm your ${job} for ${day.label === 'Today' || day.label === 'Tomorrow' ? day.label.toLowerCase() : `${day.label}, ${day.sub}`}${win && win !== 'Any Time' ? `, ${win.split(' (')[0].toLowerCase()}` : ''}.` : `We will call you shortly to set up your ${isTest ? 'mold test' : 'free estimate'}.`;
     return (
       <div className="lead-form lead-done" role="status">
         <div className="done-check" aria-hidden>✓</div>
@@ -107,8 +119,8 @@ export default function LeadForm({ defaultService = '', title = 'Schedule A Free
 
   return (
     <form className="lead-form" onSubmit={onSubmit} onFocusCapture={onFirstTouch} onClickCapture={onFirstTouch} noValidate>
-      <h3>{title}</h3>
-      <p className="form-sub">Free estimates, 7 days a week. Open 24/7 for emergencies.</p>
+      <h3>{isTest ? testTitle : title}</h3>
+      <p className="form-sub">{isTest ? 'Pick a day and we will call to confirm a time. Open 24/7 for emergencies.' : 'Free estimates on water damage and mold removal. Open 24/7 for emergencies.'}</p>
 
       <fieldset className="choice-group">
         <legend>What Do You Need Help With?</legend>
@@ -125,11 +137,20 @@ export default function LeadForm({ defaultService = '', title = 'Schedule A Free
       </fieldset>
 
       <fieldset className="choice-group">
-        <legend>When Should We Come Out?</legend>
+        <legend>{isTest ? 'Pick A Day For Your Mold Test' : 'Pick A Day For Your Free Estimate'}</legend>
         <div className="day-grid">
           {days.length === 0 && Array.from({ length: 8 }, (_, i) => <span key={i} className="day day-skeleton" aria-hidden><b>&nbsp;</b><span>&nbsp;</span></span>)}
           {days.map((d) => {
             const active = day?.key === d.key;
+            // Emergencies should not wait on a form: with a phone number set, this button calls Hal's directly.
+            if (d.emergency && hasPhone) {
+              return (
+                <a key={d.key} href={telHref} className="day day-urgent" aria-label={`Emergency, call ${site.phoneDisplay} now`}>
+                  <b>Emergency</b>
+                  <span>Call Now</span>
+                </a>
+              );
+            }
             return (
               <button type="button" key={d.key} className={`day ${d.emergency ? 'day-urgent' : ''} ${active ? 'active' : ''}`} aria-pressed={active} onClick={() => setDay(d)}>
                 <b>{d.label}</b>
@@ -161,7 +182,7 @@ export default function LeadForm({ defaultService = '', title = 'Schedule A Free
 
       {state === 'error' && <p className="form-error" role="alert">{error}</p>}
       <button className="btn btn-green btn-block" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending...' : day?.emergency ? 'Request Emergency Help' : 'Schedule My Free Estimate'}
+        {state === 'sending' ? 'Sending...' : day?.emergency ? 'Request Emergency Help' : isTest ? 'Schedule My Mold Test' : 'Schedule My Free Estimate'}
       </button>
       <p className="form-consent">By submitting, you agree we may call or text you about your request. Reply STOP to opt out.</p>
     </form>

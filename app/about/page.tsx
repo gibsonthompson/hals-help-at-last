@@ -7,6 +7,7 @@ import { graph, webPageSchema, breadcrumbSchema, BUSINESS_ID } from '@/lib/schem
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
+import { img } from '@/lib/images';
 
 const path = '/about';
 const title = `About ${site.name} | ${site.region} Water Damage And Mold Since ${site.foundingYear}`;
@@ -29,7 +30,8 @@ export default function Page() {
       <PageHero
         title={`About ${site.name}`}
         answer={`${site.name} is a water damage restoration and mold remediation company that has served ${site.region} homeowners since ${site.foundingYear}. We handle everything from emergency water removal and structural drying to mold testing, inspection and removal, with one team that understands how water and mold are connected.`}
-        image="atlanta-bungalow-porch"
+        image="about-hero"
+        fallback="atlanta-bungalow-porch"
         imageAlt="Front porch of an Atlanta home"
         crumbs={[{ name: 'About', path }]}
       />
@@ -48,13 +50,13 @@ export default function Page() {
             </div>
           </div>
           <div className="split-img tall">
-            <Image src="/images/mold-inspection-ceiling.webp" alt="Technician inspecting a ceiling for water damage and mold" fill sizes="(max-width: 860px) 100vw, 45vw" />
+            <Image src={img('about-team', 'mold-inspection-ceiling')} alt="Technician inspecting a ceiling for water damage and mold" fill sizes="(max-width: 860px) 100vw, 45vw" />
           </div>
         </div>
       </section>
       <section className="section alt">
         <div className="wrap">
-          <h2 className="center">How We Work</h2>
+          <h2 className="center">How We Handle Water Damage And Mold Jobs</h2>
           <div className="grid-4">
             {values.map((v, i) => <div key={v.t} className={`why tint-${i % 4}`}><h3>{v.t}</h3><p>{v.d}</p></div>)}
           </div>

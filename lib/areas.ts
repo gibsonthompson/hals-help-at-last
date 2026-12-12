@@ -159,4 +159,6 @@ export const areas: Area[] = [
 ];
 
 export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
+// Name of the city's own photo (see the image prompt list). Falls back to a.image until it exists.
+export const areaImageName = (a: Area) => `area-${a.slug}`;
 export const areaPath = (slug: string) => `/service-areas/${slug}`;

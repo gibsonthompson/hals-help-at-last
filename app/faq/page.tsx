@@ -23,7 +23,8 @@ export default function Page() {
       <PageHero
         title="Frequently Asked Questions"
         answer={`Straight answers about water damage and mold from ${site.name}, serving ${site.region} since ${site.foundingYear}.`}
-        image="technician-checking-baseboard-moisture"
+        image="faq-hero"
+        fallback="technician-checking-baseboard-moisture"
         imageAlt="Technician checking for moisture"
         crumbs={[{ name: 'FAQ', path }]}
       />

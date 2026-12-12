@@ -105,4 +105,6 @@ export const guides: Guide[] = [
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
+// Name of the guide's own photo (see the image prompt list). Falls back to g.image until it exists.
+export const guideImageName = (g: Guide) => `guide-${g.slug}`;
 export const guidePath = (slug: string) => `/guides/${slug}`;

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { telHref, hasPhone, site } from '@/lib/site';
+import { img } from '@/lib/images';
 
 type Crumb = { name: string; path: string };
 
@@ -11,6 +12,9 @@ export default function PageHero({
   imageAlt,
   crumbs,
   eyebrow,
+  fallback,
+  ctaLabel = 'Get A Free Estimate',
+  ctaHref = '/contact#estimate',
 }: {
   title: string;
   answer: string;
@@ -18,10 +22,13 @@ export default function PageHero({
   imageAlt: string;
   crumbs: Crumb[];
   eyebrow?: string;
+  fallback?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }) {
   return (
     <section className="photo-hero">
-      <Image src={`/images/${image}.webp`} alt={imageAlt} fill priority sizes="100vw" className="photo-hero-img" />
+      <Image src={img(image, fallback)} alt={imageAlt} fill priority sizes="100vw" className="photo-hero-img" />
       <div className="photo-hero-shade" />
       <div className="wrap photo-hero-inner">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -37,7 +44,7 @@ export default function PageHero({
         <h1>{title}</h1>
         <p className="answer">{answer}</p>
         <div className="hero-actions">
-          <Link href="/contact#estimate" className="btn btn-green">Get A Free Estimate</Link>
+          <Link href={ctaHref} className="btn btn-green">{ctaLabel}</Link>
           {hasPhone && <a href={telHref} className="btn btn-outline-white">Call {site.phoneDisplay}</a>}
         </div>
         <p className="updated">Updated <time dateTime={site.updated}>{site.updated}</time></p>

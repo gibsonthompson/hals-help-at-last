@@ -97,7 +97,9 @@ export async function POST(req: Request) {
 
   // SMS alert
   const when = lead.is_emergency ? 'EMERGENCY, COME NOW' : lead.estimate_day ? `${fmtDay(lead.estimate_day)}${lead.estimate_window ? `, ${lead.estimate_window}` : ''}` : 'Not picked, call to schedule';
-  const lines = [lead.is_emergency ? "EMERGENCY LEAD - Hal's Help At Last" : "NEW ESTIMATE - Hal's Help At Last", `Name: ${lead.name}`, `Phone: ${lead.phone}`, `When: ${when}`];
+  const isTest = Boolean(lead.service?.startsWith('Mold Testing'));
+  const header = lead.is_emergency ? 'EMERGENCY LEAD' : isTest ? 'NEW MOLD TEST REQUEST' : 'NEW ESTIMATE REQUEST';
+  const lines = [`${header} - Hal's Help At Last`, `Name: ${lead.name}`, `Phone: ${lead.phone}`, `When: ${when}`];
   if (lead.service) lines.push(`Service: ${lead.service}`);
   if (lead.zip) lines.push(`ZIP: ${lead.zip}`);
   if (lead.notes) lines.push(`Notes: ${lead.notes}`);

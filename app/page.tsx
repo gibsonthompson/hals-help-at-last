@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { site, telHref, hasPhone, yearsInBusiness } from '@/lib/site';
 import { waterServices, moldServices } from '@/lib/services';
 import { areas, areaPath } from '@/lib/areas';
-import { guides, guidePath } from '@/lib/guides';
+import { guides, guidePath, guideImageName } from '@/lib/guides';
 import { generalFaqs } from '@/lib/faqs';
 import { graph, webPageSchema, faqSchema } from '@/lib/schema';
 import JsonLd from '@/components/JsonLd';
@@ -12,6 +12,7 @@ import FaqList from '@/components/FaqList';
 import CtaBand from '@/components/CtaBand';
 import ServiceCard from '@/components/ServiceCard';
 import LeadForm from '@/components/LeadForm';
+import { img } from '@/lib/images';
 
 const title = `Water Damage Restoration And Mold Remediation In ${site.region} | ${site.name}`;
 const description = `${site.name} restores water-damaged homes and tests for and removes mold across ${site.region}: Atlanta, Marietta, Roswell, Alpharetta, Decatur and more. Serving homeowners since ${site.foundingYear}.`;
@@ -46,14 +47,14 @@ export default function Home() {
 
       {/* HERO */}
       <section className="home-hero">
-        <Image src="/images/mold-testing-moisture-meter-bathroom.webp" alt="Technician checking a bathroom for moisture and mold" fill priority sizes="100vw" className="photo-hero-img" />
+        <Image src={img('home-hero', 'mold-testing-moisture-meter-bathroom')} alt="Technician checking a bathroom for moisture and mold" fill priority sizes="100vw" className="photo-hero-img" />
         <div className="photo-hero-shade" />
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
             <span className="pill pill-light">Open 24/7 · {site.region}&apos;s Water Damage And Mold Experts</span>
             <h1>Water Damage And Mold, Handled Right The First Time</h1>
             <p className="answer">
-              {site.name} restores water-damaged homes and tests for and removes mold across {site.region}. We are open 24/7 for emergencies and offer free estimates. We find the water, dry it out, remove what has to go and fix the cause, so the problem stays gone. Serving homeowners since {site.foundingYear}.
+              {site.name} restores water-damaged homes and tests for and removes mold across {site.region}. We are open 24/7 for emergencies and offer free estimates on water damage and mold removal. We find the water, dry it out, remove what has to go and fix the cause, so the problem stays gone. Serving homeowners since {site.foundingYear}.
             </p>
             <div className="hero-actions">
               <a href="#estimate" className="btn btn-green">Get A Free Estimate</a>
@@ -105,7 +106,7 @@ export default function Home() {
       <section className="section" aria-labelledby="why-h">
         <div className="wrap split">
           <div className="split-img">
-            <Image src="/images/technician-checking-baseboard-moisture.webp" alt="Technician checking a baseboard for hidden moisture" fill sizes="(max-width: 860px) 100vw, 50vw" />
+            <Image src={img('home-why', 'technician-checking-baseboard-moisture')} alt="Technician checking a baseboard for hidden moisture" fill sizes="(max-width: 860px) 100vw, 50vw" />
           </div>
           <div>
             <h2 id="why-h">Why {site.region} Homeowners Call {site.name}</h2>
@@ -124,7 +125,7 @@ export default function Home() {
       {/* PROCESS */}
       <section className="section alt" aria-labelledby="how-h">
         <div className="wrap">
-          <h2 id="how-h" className="center">How It Works</h2>
+          <h2 id="how-h" className="center">How Our Water Damage And Mold Service Works</h2>
           <ol className="grid-4 steps">
             {process.map((s, i) => (
               <li key={s.t} className="step">
@@ -139,7 +140,7 @@ export default function Home() {
 
       {/* AREAS */}
       <section className="section areas-band" aria-labelledby="area-h">
-        <Image src="/images/metro-atlanta-aerial.webp" alt="Aerial view of Metro Atlanta" fill sizes="100vw" className="photo-hero-img" />
+        <Image src={img('home-service-area', 'metro-atlanta-aerial')} alt="Aerial view of Metro Atlanta" fill sizes="100vw" className="photo-hero-img" />
         <div className="photo-hero-shade" />
         <div className="wrap areas-inner">
           <h2 id="area-h" className="center">Serving Homes Across {site.region}</h2>
@@ -155,12 +156,12 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <span className="pill pill-teal">Homeowner Guides</span>
-            <h2 id="guides-h">Straight Answers About Water And Mold</h2>
+            <h2 id="guides-h">Water Damage And Mold Guides For {site.region} Homeowners</h2>
           </div>
           <div className="grid-3">
             {guides.slice(0, 3).map((g) => (
               <Link key={g.slug} href={guidePath(g.slug)} className="guide-card">
-                <div className="svc-img"><Image src={`/images/${g.image}.webp`} alt={g.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
+                <div className="svc-img"><Image src={img(guideImageName(g), g.image)} alt={g.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
                 <div className="svc-body">
                   <h3>{g.title}</h3>
                   <p>{g.description}</p>
@@ -173,7 +174,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FaqList faqs={generalFaqs} alt />
+      <FaqList faqs={generalFaqs} heading={`Water Damage And Mold Questions From ${site.region} Homeowners`} alt />
       <CtaBand />
     </>
   );
