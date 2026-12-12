@@ -7,10 +7,10 @@ export default function CtaBand({ title = 'Water Or Mold Problem? Get Straight A
       <div className="wrap cta-row">
         <div>
           <h2>{title}</h2>
-          <p>Serving {site.region} homeowners since {site.foundingYear}. Written quotes before any work starts.</p>
+          <p>Open 24/7 for emergencies. Free estimates across {site.region} since {site.foundingYear}.</p>
         </div>
         <div className="cta-actions">
-          <Link href="/contact#estimate" className="btn btn-white">Get A Quote</Link>
+          <Link href="/contact#estimate" className="btn btn-white">Get A Free Estimate</Link>
           {hasPhone && <a href={telHref} className="btn btn-outline-white">Call {site.phoneDisplay}</a>}
           {hasPhone && <a href={smsHref} className="btn btn-outline-white">Text Us</a>}
         </div>

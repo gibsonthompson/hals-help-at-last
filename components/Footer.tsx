@@ -18,7 +18,7 @@ export default function Footer() {
             {site.hoursDisplay && <>{site.hoursDisplay}<br /></>}
             Serving {site.counties.join(', ')}
           </address>
-          <Link href="/contact#estimate" className="btn btn-green btn-sm footer-cta">Get A Quote</Link>
+          <Link href="/contact#estimate" className="btn btn-green btn-sm footer-cta">Get A Free Estimate</Link>
         </div>
         <div>
           <p className="footer-head">Water Damage</p>

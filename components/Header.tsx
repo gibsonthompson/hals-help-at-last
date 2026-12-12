@@ -17,7 +17,7 @@ export default function Header() {
           <img src="/logo-mark.png" alt="" width={42} height={48} />
           <span>
             <span className="brand-name"><b className="brand-blue">Hal&apos;s</b> <b className="brand-green">Help At Last</b></span>
-            <small>Water Damage And Mold Since {site.foundingYear}</small>
+            <small>Open 24/7 · Water Damage And Mold Since {site.foundingYear}</small>
           </span>
         </Link>
 
@@ -38,7 +38,7 @@ export default function Header() {
           {links.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
         </nav>
 
-        <a href={telHref} className="btn btn-primary btn-sm header-call">{hasPhone ? site.phoneDisplay : callLabel}</a>
+        <a href={telHref} className="btn btn-primary btn-sm header-call">{hasPhone ? `Call 24/7: ${site.phoneDisplay}` : callLabel}</a>
 
         {/* No-JavaScript mobile menu */}
         <details className="nav-mobile">

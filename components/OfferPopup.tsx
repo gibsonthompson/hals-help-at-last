@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { site, hasPhone, telHref } from '@/lib/site';
+import { track } from '@/lib/track';
 
 const KEY = 'hhal_offer_seen_v1';
 
@@ -15,10 +16,11 @@ export default function OfferPopup() {
     let seen = false;
     try { seen = localStorage.getItem(KEY) === '1'; } catch {}
     if (seen) return;
-    if (window.location.pathname.startsWith('/contact')) return;
+    if (window.location.pathname.startsWith('/contact') || window.location.pathname.startsWith('/admin')) return;
 
     const show = () => {
       setOpen(true);
+      track('popup_shown');
       try { localStorage.setItem(KEY, '1'); } catch {}
       cleanup();
     };
@@ -34,26 +36,28 @@ export default function OfferPopup() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); track('popup_close'); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const close = () => { setOpen(false); track('popup_close'); };
+
   if (!open) return null;
 
   return (
-    <div className="popup-backdrop" onClick={() => setOpen(false)}>
+    <div className="popup-backdrop" onClick={close}>
       <div className="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" onClick={(e) => e.stopPropagation()}>
-        <button className="popup-close" aria-label="Close" onClick={() => setOpen(false)}>×</button>
+        <button className="popup-close" aria-label="Close" onClick={close}>×</button>
         <img src="/logo-mark.png" alt="" width={54} height={62} className="popup-logo" />
         <p className="popup-eyebrow">Limited Offer</p>
         <h2 id="popup-title">{offer.headline}</h2>
         <p>{offer.body}</p>
         <div className="popup-actions">
-          <a href="/contact?service=mold-test#estimate" className="btn btn-green btn-block" onClick={() => setOpen(false)}>Claim The {offer.headline}</a>
+          <a href="/contact?service=mold-test#estimate" className="btn btn-green btn-block" onClick={() => { setOpen(false); track('popup_claim'); }}>Claim The {offer.headline}</a>
           {hasPhone && <a href={telHref} className="btn btn-ghost btn-block">Call {site.phoneDisplay}</a>}
         </div>
-        <button className="popup-skip" onClick={() => setOpen(false)}>No Thanks</button>
+        <button className="popup-skip" onClick={close}>No Thanks</button>
       </div>
     </div>
   );

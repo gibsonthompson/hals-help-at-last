@@ -37,7 +37,7 @@ export default function PageHero({
         <h1>{title}</h1>
         <p className="answer">{answer}</p>
         <div className="hero-actions">
-          <Link href="/contact#estimate" className="btn btn-green">Get A Quote</Link>
+          <Link href="/contact#estimate" className="btn btn-green">Get A Free Estimate</Link>
           {hasPhone && <a href={telHref} className="btn btn-outline-white">Call {site.phoneDisplay}</a>}
         </div>
         <p className="updated">Updated <time dateTime={site.updated}>{site.updated}</time></p>

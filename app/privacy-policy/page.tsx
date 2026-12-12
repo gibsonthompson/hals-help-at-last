@@ -12,7 +12,7 @@ export default function Page() {
         <h1>Privacy Policy</h1>
         <p>Last updated {site.updated}</p>
         <h2>What We Collect</h2>
-        <p>When you request a quote, we collect the information you enter: your name, phone number, ZIP code, the service you need and any notes. We do not sell or rent this information.</p>
+        <p>When you request an estimate, we collect the information you enter: your name, phone number, ZIP code, the service you need and any notes. We do not sell or rent this information.</p>
         <h2>How We Use It</h2>
         <p>We use your information only to respond to your request, schedule service and communicate with you about your job. By submitting the form, you agree that we may call or text you about your request. Message and data rates may apply, and you can reply STOP to opt out of texts at any time.</p>
         <h2>Cookies And Analytics</h2>

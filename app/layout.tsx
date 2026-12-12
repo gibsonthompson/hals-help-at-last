@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import MobileCallBar from '@/components/MobileCallBar';
 import OfferPopup from '@/components/OfferPopup';
+import Tracker from '@/components/Tracker';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileCallBar />
         <OfferPopup />
+        <Tracker />
       </body>
     </html>
   );

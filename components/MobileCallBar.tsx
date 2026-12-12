@@ -7,7 +7,7 @@ export default function MobileCallBar() {
     <div className={`mobile-bar ${hasPhone ? 'three' : 'one'}`}>
       {hasPhone && <a href={telHref} className="mb-call">Call</a>}
       {hasPhone && <a href={smsHref} className="mb-text">Text</a>}
-      <Link href="/contact#estimate" className="mb-quote">Get A Quote</Link>
+      <Link href="/contact#estimate" className="mb-quote">Free Estimate</Link>
     </div>
   );
 }

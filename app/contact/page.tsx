@@ -7,8 +7,8 @@ import JsonLd from '@/components/JsonLd';
 import LeadForm from '@/components/LeadForm';
 
 const path = '/contact';
-const title = `Contact ${site.name} | Water Damage And Mold Quotes In ${site.region}`;
-const description = `Request a quote for water damage restoration, mold testing or mold remediation anywhere in ${site.region}.`;
+const title = `Schedule A Free Estimate | ${site.name}`;
+const description = `Schedule a free estimate for water damage restoration, mold testing or mold remediation anywhere in ${site.region}.`;
 
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
 
@@ -20,8 +20,8 @@ export default function Page() {
         <div className="wrap contact-grid">
           <div>
             <nav className="crumbs dark" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden>/</span> <span>Contact</span></nav>
-            <h1>Get A Quote From {site.name}</h1>
-            <p className="answer dark">Tell us what is happening and where. We serve all of {site.region} and will get back to you with next steps and a price.</p>
+            <h1>Schedule A Free Estimate</h1>
+            <p className="answer dark">Pick a time that works and tell us what is going on. We serve all of {site.region} and are open 24/7 for emergencies.</p>
 
             <div className="contact-cards">
               {hasPhone && (

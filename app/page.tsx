@@ -20,8 +20,8 @@ export const metadata: Metadata = { title, description, alternates: { canonical:
 
 const trust = [
   { k: `Since ${site.foundingYear}`, v: `${yearsInBusiness}+ years helping homeowners` },
-  { k: 'Water + Mold', v: 'One team from leak to clean' },
-  { k: 'Written Quotes', v: 'Price agreed before work starts' },
+  { k: 'Open 24/7', v: 'Emergency water removal any hour' },
+  { k: 'Free Estimates', v: 'Written price before work starts' },
   { k: site.region, v: `${site.counties.length} counties, ${areas.length}+ cities` },
 ];
 
@@ -50,13 +50,13 @@ export default function Home() {
         <div className="photo-hero-shade" />
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
-            <span className="pill pill-light">{site.region}&apos;s Water Damage And Mold Experts</span>
+            <span className="pill pill-light">Open 24/7 · {site.region}&apos;s Water Damage And Mold Experts</span>
             <h1>Water Damage And Mold, Handled Right The First Time</h1>
             <p className="answer">
-              {site.name} restores water-damaged homes and tests for and removes mold across {site.region}. We find the water, dry it out, remove what has to go and fix the cause, so the problem stays gone. Serving homeowners since {site.foundingYear}.
+              {site.name} restores water-damaged homes and tests for and removes mold across {site.region}. We are open 24/7 for emergencies and offer free estimates. We find the water, dry it out, remove what has to go and fix the cause, so the problem stays gone. Serving homeowners since {site.foundingYear}.
             </p>
             <div className="hero-actions">
-              <a href="#estimate" className="btn btn-green">Get A Quote</a>
+              <a href="#estimate" className="btn btn-green">Get A Free Estimate</a>
               {hasPhone ? <a href={telHref} className="btn btn-outline-white">Call {site.phoneDisplay}</a> : <Link href="/services" className="btn btn-outline-white">See All Services</Link>}
             </div>
           </div>

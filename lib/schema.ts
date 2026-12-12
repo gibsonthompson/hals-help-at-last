@@ -24,7 +24,7 @@ export function businessSchema() {
     '@id': BUSINESS_ID,
     name: site.name,
     alternateName: ['Hals Help At Last', 'Help At Last'],
-    description: `${site.name} provides water damage restoration, mold testing, mold inspection and mold remediation for homes in ${site.region}, ${site.stateName}. In business since ${site.foundingYear}.`,
+    description: `${site.name} provides 24/7 water damage restoration, mold testing, mold inspection and mold remediation for homes in ${site.region}, ${site.stateName}. Free estimates. In business since ${site.foundingYear}.`,
     slogan: site.tagline,
     url: site.url,
     logo: abs('/logo-full.jpg'),

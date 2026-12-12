@@ -23,11 +23,10 @@ export const site = {
   // TODO (optional): street address if Hal's has a public office. Leave empty for a service-area business.
   address: { street: '', city: '', postalCode: '' },
 
-  // TODO: hours. Schema format e.g. 'Mo-Sa 08:00-18:00', display e.g. 'Monday To Saturday, 8am To 6pm'
-  hours: '',
-  hoursDisplay: '',
+  hours: 'Mo-Su 00:00-23:59',
+  hoursDisplay: 'Open 24/7',
 
-  // Google Business Profile, Facebook, Yelp, BBB, Nextdoor, Angi. AI engines cross-check these.
+  // TODO: Google Business Profile URL first, then Facebook, Yelp, BBB, Nextdoor, Angi. AI engines cross-check these.
   sameAs: [] as string[],
 
   updated: '2026-12-11',
@@ -44,7 +43,7 @@ export const site = {
 export const hasPhone = site.phoneDisplay.length > 0;
 export const telHref = hasPhone ? `tel:${site.phoneE164}` : '/contact#estimate';
 export const smsHref = hasPhone ? `sms:${site.phoneE164}` : '/contact#estimate';
-export const callLabel = hasPhone ? `Call ${site.phoneDisplay}` : 'Get A Quote';
+export const callLabel = hasPhone ? `Call ${site.phoneDisplay}` : 'Free Estimate';
 export const yearsInBusiness = new Date().getFullYear() - site.foundingYear;
 
 export const abs = (path: string) => `${site.url}${path === '/' ? '' : path}`;
