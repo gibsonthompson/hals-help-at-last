@@ -390,3 +390,9 @@ h3 { font-size: 1.15rem; }
 .day-skeleton { background: var(--bg-alt); border-color: var(--bg-alt); cursor: default; }
 .day-urgent[href] { text-decoration: none; }
 .day-urgent[href]:hover { background: #fde4e1; border-color: #d92d20; }
+
+/* Narrow phones: drop the tagline under the logo so it never runs into the Menu button */
+@media (max-width: 480px) {
+  .brand small { display: none; }
+  .header-row { gap: 12px; }
+}

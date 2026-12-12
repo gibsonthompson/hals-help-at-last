@@ -7,9 +7,9 @@ export const site = {
   // TODO: set the real domain before launch (no trailing slash)
   url: 'https://www.halshelpatlast.com',
 
-  // TODO: phone number. Leave empty until known; every call button, the mobile call bar and schema pick it up.
-  phoneDisplay: '', // e.g. '(470) 555-0123'
-  phoneE164: '', // e.g. '+14705550123'
+  // Phone: every call/text button, the mobile call bar, the Emergency button, schema and llms.txt use this.
+  phoneDisplay: '(678) 887-8696',
+  phoneE164: '+16788878696',
   email: '', // optional
 
   foundingYear: 2005,
